@@ -1,0 +1,63 @@
+🔹 Table Schema: dbo.sales
+
+This is final analytical schema:
+
+sales
+│
+├── transaction_id (PK)
+├── customer_id
+├── customer_name
+├── customer_age
+├── gender
+│
+├── product_id
+├── product_name
+├── product_category
+│
+├── quantity
+├── price
+├── payment_mode
+│
+├── purchase_date
+├── time_of_purchase
+│
+└── status
+
+🔹 Logical Entity Grouping (Very Important for Interviews)
+
+Although everything is in one table, the schema can be logically divided like this:
+
+🧍 Customer Dimension
+
+customer_id
+
+customer_name
+
+customer_age
+
+gender
+
+📦 Product Dimension
+
+product_id
+
+product_name
+
+product_category
+
+💰 Transaction / Sales Fact
+
+transaction_id (Primary Key)
+
+quantity
+
+price
+
+status
+
+purchase_date
+
+time_of_purchase
+
+payment_mode
+

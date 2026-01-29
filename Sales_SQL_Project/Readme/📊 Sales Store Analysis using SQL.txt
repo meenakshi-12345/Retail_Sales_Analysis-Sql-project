@@ -1,0 +1,189 @@
+📊 Sales Store Analysis using SQL
+📌 Project Overview
+
+This project focuses on cleaning, transforming, and analyzing retail sales data using SQL to extract meaningful business insights. The dataset contains transaction-level information such as customer details, product details, purchase time, payment mode, and order status.
+
+The goal of this project is to:
+
+Ensure data quality through systematic cleaning
+
+Answer real-world business questions
+
+Support data-driven decision making for sales, marketing, and operations teams
+
+🧱 Database & Table Structure
+Table Name: sales
+Column Name	Description
+transaction_id	Unique ID for each transaction
+customer_id	Unique customer identifier
+customer_name	Name of the customer
+customer_age	Age of the customer
+gender	Gender (M/F)
+product_id	Product identifier
+product_name	Name of the product
+product_category	Category of the product
+quantity	Number of items purchased
+price	Price per unit
+payment_mode	Mode of payment
+purchase_date	Date of purchase
+time_of_purchase	Time of purchase
+status	Order status (Delivered / Cancelled / Returned)
+🛠️ Tech Stack
+
+Database: SQL Server
+
+Language: SQL
+
+Concepts Used:
+
+CTEs
+
+Window Functions (ROW_NUMBER)
+
+Aggregations
+
+CASE statements
+
+PIVOT
+
+Data cleaning techniques
+
+Date & time functions
+
+🧹 Data Cleaning & Preparation
+1️⃣ Duplicate Removal
+
+Identified duplicate records using transaction_id
+
+Used ROW_NUMBER() with CTE to retain only unique transactions
+
+2️⃣ Column Name Corrections
+
+Fixed incorrect headers:
+
+quantiy → quantity
+
+prce → price
+
+3️⃣ Data Type Validation
+
+Verified column data types using INFORMATION_SCHEMA.COLUMNS
+
+4️⃣ Null Value Handling
+
+Dynamically calculated null counts for each column
+
+Removed invalid records with missing transaction IDs
+
+Corrected inconsistent customer data manually
+
+5️⃣ Data Standardization
+
+Gender standardized to M and F
+
+Payment mode standardized (e.g., CC → Credit Card)
+
+📈 Business Questions Answered
+1. Top 5 Most Selling Products
+
+Identified products with highest total quantity sold (Delivered orders only)
+
+Helps understand high-demand products
+
+2. Most Frequently Cancelled Products
+
+Highlights poorly performing products
+
+Useful for quality control and catalog optimization
+
+3. Peak Purchasing Time of Day
+
+Classified purchases into Morning, Afternoon, Evening, Night
+
+Useful for staffing, promotions, and logistics planning
+
+4. Top 5 Highest Spending Customers
+
+Calculated total spend per customer
+
+Helps identify VIP customers for loyalty programs
+
+5. Highest Revenue Generating Product Categories
+
+Identified categories contributing most to revenue
+
+Supports inventory and supply chain decisions
+
+6. Cancellation & Return Rate per Category
+
+Calculated percentage of cancelled and returned orders
+
+Helps reduce losses and improve customer satisfaction
+
+7. Most Preferred Payment Mode
+
+Analyzed customer payment preferences
+
+Helps streamline payment infrastructure
+
+8. Impact of Age Group on Purchasing Behavior
+
+Grouped customers by age range
+
+Identified high-value age segments for targeted marketing
+
+9. Monthly Sales Trend
+
+Analyzed revenue and quantity sold month-wise
+
+Useful for seasonality and demand forecasting
+
+10. Gender-wise Product Category Preference
+
+Compared purchasing patterns across genders
+
+Useful for gender-focused campaigns and personalization
+
+📊 Key Insights
+
+A small group of products drives a large portion of total sales
+
+Certain categories show higher cancellation and return rates
+
+Evening and afternoon see the highest number of purchases
+
+Credit Card is the most preferred payment mode
+
+Customers aged 26–35 contribute the highest revenue
+
+🚀 Business Impact
+
+Improves decision-making in sales and marketing
+
+Enables customer segmentation
+
+Helps optimize inventory and promotions
+
+Supports data-backed strategic planning
+
+📂 How to Run the Project
+
+Create the sale_store table
+
+Load the dataset using BULK INSERT
+
+Create a duplicate table sales
+
+Perform data cleaning steps
+
+Execute business analysis queries
+
+🔮 Future Enhancements
+
+Create views for reusable KPIs
+
+Integrate with Power BI for visualization
+
+Add profit margin analysis
+
+Automate data validation checks
